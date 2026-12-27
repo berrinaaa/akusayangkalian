@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Midnight Postcard</title>
+
+  <!-- Google Fonts: Codystar & Doto (dot-matrix / firework dots), Cormorant Garamond, Playfair Display, Lora, DM Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Codystar:wght@300;400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@400;500&family=Doto:wght@600;800&family=Lora:ital,wght@0,400;0,500;1,400&family=Pixelify+Sans:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Backsound Audio File (Put lagu.mp3 in the same folder as index.html) -->
+  <audio id="bg-music" src="lagu.mp3" loop preload="auto"></audio>
+
+  <!-- Persistent Minimal Controls -->
+  <div class="ui-controls" aria-label="Controls">
+    <button id="btn-mute" class="control-btn" type="button" aria-label="Toggle Background Music" title="Toggle Background Music">
+      <span id="mute-icon">♪ OFF</span>
+    </button>
+    <button id="btn-skip" class="control-btn" type="button">SKIP INTRO</button>
+  </div>
+
+  <!-- Intro Gate -->
+  <section id="scene-start" class="scene active" aria-label="Welcome">
+    <div class="start-content">
+      <p class="eyebrow">NEW YEAR LETTER</p>
+      <h1 class="start-title">The Midnight Postcard</h1>
+      <button id="btn-begin" class="primary-btn" type="button">ENTER THE MIDNIGHT</button>
+    </div>
+  </section>
+
+  <!-- SCENE ONE: THE MIDNIGHT -->
+  <section id="scene-one" class="scene" aria-label="The Midnight">
+    <!-- Subtle Stars -->
+    <div class="stars-layer" id="stars-layer" aria-hidden="true"></div>
+
+    <!-- Pixel-Art Fireworks Canvas -->
+    <canvas id="fireworks-canvas" aria-hidden="true"></canvas>
+
+    <!-- Countdown & Year Typography (Dotted Firework Style) -->
+    <div class="midnight-center">
+      <div id="countdown-display" class="countdown-number" aria-live="polite"></div>
+      <div id="year-display" class="year-number" aria-live="polite">2027</div>
+    </div>
+
+    <!-- Bottom Stage: Wide Proportional Pixel-Art City Skyline & Bridge -->
+    <div class="horizon-stage" id="horizon-stage" aria-hidden="true">
+      <div class="bridge-base-fill"></div>
+      <svg class="pixel-bridge-svg" viewBox="0 0 640 120" preserveAspectRatio="xMidYMax meet" shape-rendering="crispEdges">
+        <!-- Far background tall towers across the full width -->
+        <rect x="14" y="42" width="18" height="78" fill="#1e253e"/>
+        <rect x="64" y="34" width="20" height="86" fill="#1e253e"/>
+        <rect x="72" y="24" width="4" height="10" fill="#1e253e"/>
+        <rect x="128" y="46" width="18" height="74" fill="#1e253e"/>
+        <rect x="178" y="34" width="20" height="86" fill="#1e253e"/>
+        <rect x="186" y="24" width="4" height="10" fill="#1e253e"/>
+        <rect x="252" y="42" width="18" height="78" fill="#1e253e"/>
+        <rect x="308" y="26" width="22" height="94" fill="#1e253e"/>
+        <rect x="317" y="14" width="4" height="12" fill="#1e253e"/>
+        <rect x="318" y="10" width="2" height="4" fill="#D8BE91" opacity="0.85"/>
+        <rect x="372" y="38" width="20" height="82" fill="#1e253e"/>
+        <rect x="428" y="28" width="22" height="92" fill="#1e253e"/>
+        <rect x="437" y="16" width="4" height="12" fill="#1e253e"/>
+        <rect x="438" y="12" width="2" height="4" fill="#D8BE91" opacity="0.85"/>
+        <rect x="498" y="44" width="18" height="76" fill="#1e253e"/>
+        <rect x="556" y="32" width="22" height="88" fill="#1e253e"/>
+        <rect x="565" y="22" width="4" height="10" fill="#1e253e"/>
+        <rect x="610" y="40" width="20" height="80" fill="#1e253e"/>
+
+        <!-- Midground tall pixel skyscrapers (left wing) -->
+        <rect x="0" y="60" width="22" height="60" fill="#252326"/>
+        <rect x="28" y="46" width="26" height="74" fill="#252326"/>
+        <rect x="38" y="36" width="6" height="10" fill="#252326"/>
+        <rect x="58" y="62" width="24" height="58" fill="#252326"/>
+        <rect x="88" y="50" width="26" height="70" fill="#252326"/>
+        <rect x="98" y="40" width="6" height="10" fill="#252326"/>
+        <rect x="120" y="58" width="22" height="62" fill="#252326"/>
+        <rect x="148" y="54" width="22" height="66" fill="#252326"/>
+
+        <!-- Midground tall pixel skyscrapers (center) -->
+        <rect x="194" y="40" width="26" height="80" fill="#252326"/>
+        <rect x="204" y="30" width="6" height="10" fill="#252326"/>
+        <rect x="224" y="58" width="24" height="62" fill="#252326"/>
+        <rect x="268" y="48" width="28" height="72" fill="#252326"/>
+        <rect x="278" y="38" width="8" height="10" fill="#252326"/>
+        <rect x="298" y="64" width="16" height="56" fill="#252326"/>
+        <rect x="334" y="44" width="28" height="76" fill="#252326"/>
+        <rect x="344" y="34" width="8" height="10" fill="#252326"/>
+        <rect x="366" y="60" width="20" height="60" fill="#252326"/>
+        <rect x="394" y="46" width="28" height="74" fill="#252326"/>
+        <rect x="452" y="50" width="28" height="70" fill="#252326"/>
+
+        <!-- Midground tall pixel skyscrapers (right wing) -->
+        <rect x="486" y="58" width="24" height="62" fill="#252326"/>
+        <rect x="516" y="42" width="26" height="78" fill="#252326"/>
+        <rect x="526" y="32" width="6" height="10" fill="#252326"/>
+        <rect x="548" y="60" width="24" height="60" fill="#252326"/>
+        <rect x="578" y="46" width="28" height="74" fill="#252326"/>
+        <rect x="588" y="36" width="6" height="10" fill="#252326"/>
+        <rect x="612" y="56" width="28" height="64" fill="#252326"/>
+
+        <!-- Glowing Champagne Windows -->
+        <g fill="#D8BE91">
+          <rect x="6" y="66" width="3" height="3" opacity="0.7"/>
+          <rect x="13" y="74" width="3" height="3" opacity="0.45"/>
+          <rect x="34" y="52" width="3" height="3" opacity="0.8"/>
+          <rect x="44" y="52" width="3" height="3" opacity="0.5"/>
+          <rect x="34" y="62" width="3" height="3" opacity="0.6"/>
+          <rect x="44" y="70" width="3" height="3" opacity="0.85"/>
+          <rect x="64" y="68" width="3" height="3" opacity="0.7"/>
+          <rect x="74" y="76" width="3" height="3" opacity="0.5"/>
+          <rect x="94" y="56" width="3" height="3" opacity="0.85"/>
+          <rect x="104" y="64" width="3" height="3" opacity="0.45"/>
+          <rect x="94" y="74" width="3" height="3" opacity="0.75"/>
+          <rect x="126" y="64" width="3" height="3" opacity="0.7"/>
+          <rect x="134" y="72" width="3" height="3" opacity="0.5"/>
+          <rect x="154" y="60" width="3" height="3" opacity="0.65"/>
+          <rect x="162" y="70" width="3" height="3" opacity="0.8"/>
+
+          <rect x="200" y="46" width="3" height="3" opacity="0.85"/>
+          <rect x="208" y="46" width="3" height="3" opacity="0.5"/>
+          <rect x="200" y="54" width="3" height="3" opacity="0.4"/>
+          <rect x="212" y="54" width="3" height="3" opacity="0.75"/>
+          <rect x="204" y="62" width="3" height="3" opacity="0.9"/>
+          <rect x="212" y="62" width="3" height="3" opacity="0.45"/>
+          <rect x="200" y="70" width="3" height="3" opacity="0.65"/>
+          <rect x="208" y="78" width="3" height="3" opacity="0.8"/>
+
+          <rect x="230" y="64" width="3" height="3" opacity="0.7"/>
+          <rect x="238" y="72" width="3" height="3" opacity="0.5"/>
+
+          <rect x="274" y="54" width="3" height="3" opacity="0.8"/>
+          <rect x="282" y="54" width="3" height="3" opacity="0.5"/>
+          <rect x="288" y="62" width="3" height="3" opacity="0.9"/>
+          <rect x="274" y="68" width="3" height="3" opacity="0.4"/>
+          <rect x="282" y="76" width="3" height="3" opacity="0.75"/>
+
+          <rect x="314" y="34" width="3" height="3" opacity="0.6"/>
+          <rect x="322" y="42" width="3" height="3" opacity="0.8"/>
+          <rect x="314" y="50" width="3" height="3" opacity="0.4"/>
+
+          <rect x="340" y="50" width="3" height="3" opacity="0.85"/>
+          <rect x="348" y="50" width="3" height="3" opacity="0.5"/>
+          <rect x="354" y="58" width="3" height="3" opacity="0.75"/>
+          <rect x="340" y="66" width="3" height="3" opacity="0.45"/>
+          <rect x="348" y="74" width="3" height="3" opacity="0.85"/>
+
+          <rect x="400" y="52" width="3" height="3" opacity="0.8"/>
+          <rect x="410" y="52" width="3" height="3" opacity="0.45"/>
+          <rect x="406" y="60" width="3" height="3" opacity="0.7"/>
+          <rect x="400" y="68" width="3" height="3" opacity="0.55"/>
+          <rect x="412" y="76" width="3" height="3" opacity="0.85"/>
+
+          <rect x="434" y="36" width="3" height="3" opacity="0.65"/>
+          <rect x="442" y="44" width="3" height="3" opacity="0.8"/>
+
+          <rect x="458" y="56" width="3" height="3" opacity="0.75"/>
+          <rect x="468" y="64" width="3" height="3" opacity="0.5"/>
+          <rect x="462" y="72" width="3" height="3" opacity="0.85"/>
+
+          <rect x="492" y="64" width="3" height="3" opacity="0.7"/>
+          <rect x="502" y="72" width="3" height="3" opacity="0.5"/>
+          <rect x="522" y="48" width="3" height="3" opacity="0.85"/>
+          <rect x="532" y="56" width="3" height="3" opacity="0.5"/>
+          <rect x="524" y="66" width="3" height="3" opacity="0.75"/>
+          <rect x="534" y="74" width="3" height="3" opacity="0.45"/>
+          <rect x="554" y="66" width="3" height="3" opacity="0.65"/>
+          <rect x="564" y="74" width="3" height="3" opacity="0.8"/>
+          <rect x="584" y="52" width="3" height="3" opacity="0.85"/>
+          <rect x="594" y="60" width="3" height="3" opacity="0.55"/>
+          <rect x="588" y="70" width="3" height="3" opacity="0.75"/>
+          <rect x="618" y="62" width="3" height="3" opacity="0.7"/>
+          <rect x="628" y="72" width="3" height="3" opacity="0.85"/>
+        </g>
+
+        <!-- Bridge highlight line & railing -->
+        <rect x="0" y="96" width="640" height="2" fill="#D8BE91" opacity="0.75"/>
+        <rect x="0" y="98" width="640" height="22" fill="#1b191d"/>
+        <g fill="#171D32">
+          <rect x="12" y="100" width="10" height="4"/>
+          <rect x="34" y="100" width="10" height="4"/>
+          <rect x="56" y="100" width="10" height="4"/>
+          <rect x="78" y="100" width="10" height="4"/>
+          <rect x="100" y="100" width="10" height="4"/>
+          <rect x="122" y="100" width="10" height="4"/>
+          <rect x="144" y="100" width="10" height="4"/>
+          <rect x="166" y="100" width="10" height="4"/>
+          <rect x="188" y="100" width="10" height="4"/>
+          <rect x="210" y="100" width="10" height="4"/>
+          <rect x="232" y="100" width="10" height="4"/>
+          <rect x="254" y="100" width="10" height="4"/>
+          <rect x="276" y="100" width="10" height="4"/>
+          <rect x="298" y="100" width="10" height="4"/>
+          <rect x="320" y="100" width="10" height="4"/>
+          <rect x="342" y="100" width="10" height="4"/>
+          <rect x="364" y="100" width="10" height="4"/>
+          <rect x="386" y="100" width="10" height="4"/>
+          <rect x="408" y="100" width="10" height="4"/>
+          <rect x="430" y="100" width="10" height="4"/>
+          <rect x="452" y="100" width="10" height="4"/>
+          <rect x="474" y="100" width="10" height="4"/>
+          <rect x="496" y="100" width="10" height="4"/>
+          <rect x="518" y="100" width="10" height="4"/>
+          <rect x="540" y="100" width="10" height="4"/>
+          <rect x="562" y="100" width="10" height="4"/>
+          <rect x="584" y="100" width="10" height="4"/>
+          <rect x="606" y="100" width="10" height="4"/>
+          <rect x="628" y="100" width="10" height="4"/>
+        </g>
+
+        <!-- Water reflection line -->
+        <rect x="0" y="114" width="640" height="1" fill="#B99A60" opacity="0.4"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- SCENE TWO: THE POST OFFICE (Direct pop-up, centered) -->
+  <section id="scene-two" class="scene" aria-label="The Post Office">
+    <div class="postoffice-layout">
+      <div class="postoffice-header" id="postoffice-header">
+        <p class="eyebrow">THE MIDNIGHT POST</p>
+        <p class="postoffice-sub">“One message has arrived.”</p>
+      </div>
+
+      <div class="postbox-stage">
+        <!-- Extracting Postcard inside Scene 2 -->
+        <div class="extract-card" id="extract-card" aria-hidden="true">
+          <div class="extract-card-inner">
+            <div class="extract-mini-header">
+              <span>POSTCARD</span>
+              <span>01 JAN</span>
+            </div>
+            <div class="extract-mini-line"></div>
+            <div class="extract-mini-line short"></div>
+            <div class="extract-mini-line"></div>
+          </div>
+        </div>
+
+        <!-- Pixel-Art Postbox -->
+        <div class="postbox-wrapper" id="postbox-wrapper" aria-hidden="true">
+          <svg class="pixel-postbox-svg" viewBox="0 0 64 80" shape-rendering="crispEdges">
+            <rect x="14" y="74" width="36" height="4" fill="#252326" opacity="0.6"/>
+            <rect x="26" y="56" width="12" height="19" fill="#B99A60"/>
+            <rect x="28" y="56" width="8" height="19" fill="#D8BE91"/>
+            <rect x="22" y="72" width="20" height="3" fill="#252326"/>
+            <rect x="16" y="8" width="32" height="2" fill="#B99A60"/>
+            <rect x="14" y="10" width="36" height="2" fill="#B99A60"/>
+            <rect x="12" y="12" width="40" height="44" fill="#B99A60"/>
+            <rect x="16" y="10" width="32" height="44" fill="#F1E8D9"/>
+            <rect x="14" y="12" width="36" height="42" fill="#F1E8D9"/>
+            <rect x="20" y="21" width="24" height="5" fill="#252326"/>
+            <rect x="19" y="20" width="26" height="1" fill="#B99A60"/>
+            <rect x="30" y="34" width="4" height="4" fill="#6b2d38"/>
+            <rect x="29" y="35" width="6" height="2" fill="#6b2d38"/>
+            <rect x="14" y="52" width="36" height="2" fill="#B99A60"/>
+            <rect x="30" y="6" width="4" height="2" fill="#D8BE91"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCENE THREE: THE POSTCARD LETTER -->
+  <section id="scene-three" class="scene" aria-label="The Postcard Letter">
+    <div class="postcard-scene-wrap">
+      <div class="postcard-perspective" id="postcard-perspective">
+        <div class="postcard-card" id="postcard-card" role="button" tabindex="0" aria-label="Turn postcard to read your letter" aria-pressed="false">
+          <!-- FRONT FACE -->
+          <div class="postcard-face postcard-front">
+            <div class="pc-top-row">
+              <span class="pc-label">POSTCARD</span>
+              <div class="pc-stamp" aria-hidden="true">
+                <span class="stamp-date">01 JAN</span>
+                <span class="stamp-year">2027</span>
+              </div>
+            </div>
+
+            <div class="pc-front-center">
+              <p class="pc-eyebrow-small">THE MIDNIGHT POST</p>
+              <h2 class="pc-heading">A NEW CHAPTER</h2>
+              <div class="pc-divider"></div>
+              <span class="pc-serial">NO. 001</span>
+            </div>
+
+            <div class="pc-front-footer">
+              <p class="pc-hint">Turn this postcard to read your letter.</p>
+            </div>
+          </div>
+
+          <!-- BACK FACE (THE LETTER - Scrollable with NO visible scrollbar) -->
+          <div class="postcard-face postcard-back" aria-label="Letter content">
+            <div class="pc-back-top">
+              <span class="pc-label">POSTCARD</span>
+              <div class="pc-stamp pc-stamp-back" aria-hidden="true">
+                <span class="stamp-date">STAMP</span>
+                <span class="stamp-year">2027</span>
+              </div>
+            </div>
+
+            <div class="letter-content-area" id="letter-scroll">
+              <div class="letter-body" id="letter-body">
+                <h3 class="letter-salutation">Dear You,</h3>
+
+                <p>
+                  As another year begins, I wanted to leave you a little message—something quiet to hold onto after the countdown fades and the night settles back into stillness.
+                </p>
+
+                <p>
+                  Looking back on everything that brought us to this moment, there were days that felt effortless and others that asked a little more patience than we expected. Thank you for being here through all of it, in the small routines and the unforgettable nights alike.
+                </p>
+
+                <p>
+                  I hope 2027 brings you calm mornings, unexpected laughter, gentle growth, and more beautiful moments worth remembering long after they pass.
+                </p>
+
+                <p>
+                  Whenever things feel busy or loud, I hope you always find a quiet corner to breathe, pause, and remember how far you have come.
+                </p>
+
+                <div class="letter-signature">
+                  <p>With love,</p>
+                  <p class="signature-name">Your Name</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="pc-back-footer">
+              <span class="pc-written-date">WRITTEN ON THE FIRST DAY OF 2027</span>
+              <button id="btn-flip-back" class="flip-back-btn" type="button">TURN BACK</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
